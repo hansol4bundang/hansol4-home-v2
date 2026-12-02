@@ -698,6 +698,12 @@ ol.pg .here::before { content: none; }
 }
 @media (max-width: 760px) { #cafe .flow { grid-template-columns: 1fr; } #cafe.flowbox, #kakao.flowbox { padding-top: 22px; } }
 
+/* 모바일: 예시 이미지 안내 문구를 히어로 영역 맨 아래로 */
+@media (max-width: 760px) {
+  .hero-note { position: absolute; left: 20px; right: 20px; bottom: 14px; margin: 0; text-align: left; font-size: 11.5px; line-height: 1.5; }
+  .hero-inner { padding-bottom: 76px; }
+}
+
 </style>
 </head>
 <body>
