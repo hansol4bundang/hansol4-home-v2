@@ -677,3 +677,7 @@ ol.pg .here::before { content: none; }
   .hero-note { position: absolute; left: 20px; right: 20px; bottom: 14px; margin: 0; text-align: left; font-size: 11.5px; line-height: 1.5; }
   .hero-inner { padding-bottom: 76px; }
 }
+
+/* 번호 색 일관성: 강조 번호는 진한 초록 */
+ol.pg li.done .dot { color: var(--g); }
+.mres1 .vals b { color: var(--g); }
