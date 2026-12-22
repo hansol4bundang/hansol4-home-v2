@@ -22,7 +22,7 @@ s = s.replace('<span class="brand-tx">한솔마을 <span>4단지</span></span>',
 # 3) 히어로: 영문 아이브로우 + 버튼 2개 + 스크롤 표시
 s = s.replace('<p class="lead">우리 단지 재건축의 모든 과정과 필요한 정보를 한눈에 보실 수 있습니다.</p>',
               '<p class="lead">우리 단지 재건축의 모든 과정과 필요한 정보를 한눈에 보실 수 있습니다.</p>\n'
-              '      <div class="h-cta"><a class="x-btn white" href="#progress">진행 순서 보기</a><a class="x-btn ghost" href="#fund">모금 참여</a></div>', 1)
+              '      <div class="h-cta"><a class="x-btn white" href="#progress">진행 순서 보기</a></div>', 1)
 
 # 2-1) 진행 순서 라벨의 강제 줄바꿈을 공백으로(리스트형에서 글자가 붙지 않도록)
 s = re.sub(r'<ol class="pg">.*?</ol>', lambda m: re.sub(r'\s*<br>\s*', ' ', m.group(0)), s, count=1, flags=re.S)
