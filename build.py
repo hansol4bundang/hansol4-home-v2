@@ -43,7 +43,7 @@ cm = {"①": "01", "②": "02", "③": "03", "④": "04"}
 _i = s.index('<section class="sec" id="contact">')
 _head, _tail = s[:_i], s[_i:]
 _tail = re.sub(r'<b>([①②③④]) ', lambda m: '<b><i class="n">%s</i>' % cm[m.group(1)], _tail)
-_tail = _tail.replace('<li class="last"><div class="fs"><b>카페 이용</b>', '<li class="last"><div class="fs"><b><i class="n">04</i>카페 이용</b>', 1)
+_tail = _tail.replace('<li class="last"><div class="fs"><b>카페 이용</b>', '<li class="last"><div class="fs"><b><i class="n">03</i>카페 이용</b>', 1)
 s = _head + _tail
 
 # 사업방식 선호도 조사 결과: 레퍼런스처럼 3칸(라벨·큰 숫자·가는 진행 선·순위)
@@ -71,7 +71,7 @@ _ov = '''<section class="sec ov" id="overview" aria-label="사업 개요">
       <dl class="ovt">
         <div><dt>위치</dt><dd>경기도 성남시 분당구 정자동 한솔마을 4단지</dd></div>
         <div><dt>추진 방식</dt><dd>4단지 단독 재건축 (노후계획도시특별법)</dd></div>
-        <div><dt>추진 주체</dt><dd>한솔마을4단지 재건축추진준비위원회 · 주민대표단</dd></div>
+        <div><dt>추진 주체</dt><dd>주민대표단</dd></div>
         <div><dt>현재 목표</dt><dd>특별정비구역 3차 선정</dd></div>
       </dl>
       <p class="ov-note">※ 계획 수치는 2026년 5월 기준 주민 공람 자료이며, 특별정비구역 지정과 인허가 과정에서 바뀔 수 있습니다.</p>
@@ -100,6 +100,23 @@ s = s.replace("  // 상단 메뉴: 스크롤 위치에 맞는 항목 강조",
   // 상단 메뉴: 스크롤 위치에 맞는 항목 강조""", 1)
 
 s = s.replace('hansol4bundang.github.io/hansol4-home/', 'hansol4bundang.github.io/hansol4-home-v2/')
+
+# 홈페이지 TF 요청(2026-12-23) 반영
+# 동의서 섹션은 확인이 필요해 우선 삭제하고, 뒤 소제목 번호를 당긴다.
+s, n = re.subn(r'<section class="sec" id="consent">.*?</section>\s*', '', s, count=1, flags=re.S)
+assert n == 1, "동의서 섹션 없음"
+s, n = re.subn(r'\s*<a href="#consent">[^<]*</a>', '', s)
+assert n >= 1, "동의서 메뉴 없음"
+_no = iter(range(1, 20))
+s = re.sub(r'<div class="tagline">\d+\. ', lambda m: '<div class="tagline">%d. ' % next(_no), s)
+
+# 진행 경과: 3월 동의서 징구 → 2월 초안 자문접수
+s, n = re.subn(r'<li><div class="d">2027년 3월</div><h4>3차 동의서 징구 시작</h4>.*?</li>',
+               '<li><div class="d">2027년 2월</div><h4>초안 자문접수</h4></li>', s, count=1, flags=re.S)
+assert n == 1, "3월 일정 없음"
+
+# 단지 이름은 '한솔마을 4단지'로 통일(네이버 카페의 고유 이름은 그대로)
+s = re.sub(r'한솔(?!4단지재건축카페)\s?(?:마을)?\s?4(?:단지)?', '한솔마을 4단지', s)
 
 os.makedirs(OUT_DIR, exist_ok=True)
 open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8").write(s)
